@@ -1,0 +1,4 @@
+# Generated WinPE artifacts
+*.iso
+WinPE_Build/
+WinPE_Mount/
