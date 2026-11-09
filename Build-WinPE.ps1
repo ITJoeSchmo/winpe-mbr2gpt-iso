@@ -14,12 +14,15 @@ $Oscdimg = "$OscdimgPath\oscdimg.exe"
 $Etfsboot = "$OscdimgPath\etfsboot.com"
 $Efisys = "$OscdimgPath\efisys.bin"
 $Copype = "$WinPERoot\copype.cmd"
+$PayloadPath = Join-Path $PSScriptRoot 'payload'
 
 $RequiredFiles = @(
     $Copype
     $Oscdimg
     $Etfsboot
     $Efisys
+    (Join-Path $PayloadPath 'startnet.cmd')
+    (Join-Path $PayloadPath 'convert.ps1')
 )
 
 $MissingFiles = $RequiredFiles | Where-Object { -not (Test-Path -LiteralPath $_) }
@@ -68,6 +71,20 @@ foreach ($Package in $Packages) {
         throw "Failed to add $Package with exit code $LASTEXITCODE."
     }
 }
+
+$System32 = Join-Path $MountPath 'Windows\System32'
+
+Write-Host 'Copying MBR2GPT payload...'
+
+Copy-Item `
+    -LiteralPath (Join-Path $PayloadPath 'startnet.cmd') `
+    -Destination (Join-Path $System32 'startnet.cmd') `
+    -Force
+
+Copy-Item `
+    -LiteralPath (Join-Path $PayloadPath 'convert.ps1') `
+    -Destination (Join-Path $System32 'convert.ps1') `
+    -Force
 
 Write-Host 'Committing WinPE image...'
 & DISM.EXE /Unmount-Image /MountDir:$MountPath /Commit
