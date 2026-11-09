@@ -12,7 +12,7 @@ $OCs = "$WinPERoot\amd64\WinPE_OCs"
 $OscdimgPath = "$DeploymentTools\amd64\Oscdimg"
 $Oscdimg = "$OscdimgPath\oscdimg.exe"
 $Etfsboot = "$OscdimgPath\etfsboot.com"
-$Efisys = "$OscdimgPath\efisys.bin"
+$Efisys = "$OscdimgPath\efisys_noprompt.bin"
 $Copype = "$WinPERoot\copype.cmd"
 $PayloadPath = Join-Path $PSScriptRoot 'payload'
 
